@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .api-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .endpoint {
+            margin: 10px 0;
+            padding: 10px;
+            background: #e9ecef;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Expense Calculator API</h1>
+        <p>Welcome to the Expense Calculator API server. Use the following endpoints:</p>
+        
+        <div class="api-info">
+            <h3>Expense Endpoints:</h3>
+            <div class="endpoint">GET /api/expenses - List all expenses</div>
+            <div class="endpoint">POST /api/expenses - Create new expense</div>
+            <div class="endpoint">GET /api/expenses/:id - Get specific expense</div>
+            <div class="endpoint">PUT /api/expenses/:id - Update expense</div>
+            <div class="endpoint">DELETE /api/expenses/:id - Delete expense</div>
+            
+            <h3>User Endpoints:</h3>
+            <div class="endpoint">POST /api/users/register - Register new user</div>
+            <div class="endpoint">GET /api/users - List all users</div>
+            <div class="endpoint">GET /api/users/:id - Get specific user</div>
+        </div>
+        
+        <p>Use tools like Postman or Thunder Client to test the API endpoints.</p>
+    </div>
+</body>
+</html>

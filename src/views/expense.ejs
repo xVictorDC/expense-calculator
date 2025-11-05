@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Expenses - Expense Calculator</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Expense Manager</h1>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/expenses">Expenses</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="expense-form">
+                <h2>Add New Expense</h2>
+                <form id="expenseForm">
+                    <div class="form-group">
+                        <label for="name">Expense Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Amount:</label>
+                        <input type="number" id="amount" name="amount" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="participants">Participants (comma-separated):</label>
+                        <input type="text" id="participants" name="participants" placeholder="John, Jane, Bob">
+                    </div>
+                    <button type="submit">Add Expense</button>
+                </form>
+            </section>
+
+            <section class="expenses-list">
+                <h2>Recent Expenses</h2>
+                <div id="expensesContainer">
+                    <!-- Expenses will be loaded here dynamically -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
