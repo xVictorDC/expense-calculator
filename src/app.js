@@ -21,10 +21,12 @@ app.use('/api/expenses', expenseRoutes);
 app.use('/api/users', userRoutes);
 
 // Web page routes
+// Make the expenses page the default landing page
 app.get('/', (req, res) => {
-    res.render('index');
+    res.render('expense');
 });
 
+// Keep explicit route for /expenses
 app.get('/expenses', (req, res) => {
     res.render('expense');
 });
@@ -57,6 +59,6 @@ app.use('*', (req, res) => {
 // Start server
 app.listen(PORT, () => {
     console.log(`🚀 Server is running on http://localhost:${PORT}`);
-    console.log(`📊 Expense page: http://localhost:${PORT}/expenses`);
+    console.log(`📊 Default page (expenses): http://localhost:${PORT}/`);
     console.log(`🔗 API Base: http://localhost:${PORT}/api`);
 });

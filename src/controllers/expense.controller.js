@@ -18,27 +18,57 @@ exports.listExpenses = (req, res) => {
 
 exports.createExpense = (req, res) => {
     try {
-        const { name, amount, participants } = req.body;
-        
-        if (!name || !amount) {
+        // Support both shapes: { item, price, participants } and { name, amount, participants }
+        const rawItem = req.body.item ?? req.body.name;
+        const rawPrice = req.body.price ?? req.body.amount;
+        let rawParticipants = req.body.participants ?? req.body.participant;
+
+        // If participants is a single comma-separated string (from form submit), split it
+        if (typeof rawParticipants === 'string') {
+            rawParticipants = rawParticipants
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean);
+        }
+
+        // Basic validation
+        if (!rawItem || rawPrice == null || !rawParticipants || !Array.isArray(rawParticipants) || rawParticipants.length === 0) {
             return res.status(400).json({ 
-                success: false, 
-                error: 'Name and amount are required' 
+                success: false,
+                error: 'Invalid input: item/name, price/amount and participants are required'
             });
         }
 
-        if (isNaN(amount) || amount <= 0) {
+        const numericPrice = parseFloat(rawPrice);
+        if (isNaN(numericPrice) || numericPrice <= 0) {
             return res.status(400).json({ 
-                success: false, 
-                error: 'Amount must be a positive number' 
+                success: false,
+                error: 'Price must be a positive number'
             });
         }
 
-        const expense = Expense.create({ name, amount, participants });
+        // Hitung pembagian harga per orang (dibulatkan ke 2 desimal)
+        const pricePerPerson = parseFloat((numericPrice / rawParticipants.length).toFixed(2));
+
+        // Buat data pembagian biaya per orang
+        const expenseDistribution = rawParticipants.map(name => ({
+            name,
+            share: pricePerPerson
+        }));
+
+        // Simpan menggunakan model Expense
+        const expenseData = {
+            name: rawItem,
+            amount: numericPrice,
+            participants: expenseDistribution
+        };
+
+        const expense = Expense.create(expenseData);
+
         res.status(201).json({ 
             success: true, 
             data: expense,
-            message: 'Expense created successfully'
+            message: 'Expense created and shared evenly'
         });
     } catch (error) {
         res.status(500).json({ 
